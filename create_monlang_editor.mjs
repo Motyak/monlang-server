@@ -16,6 +16,7 @@ export const create_monlang_editor = (domElement, value = "") => {
             {open: '"', close: '"'},
             {open: "```", close: "```"},
         ],
+        autoCloseBefore: ":.,}]) \n",
         brackets: [
             ["(", ")"],
             ["[", "]"],
@@ -30,7 +31,7 @@ export const create_monlang_editor = (domElement, value = "") => {
         },
         onEnterRules: [
             {
-                action: {indentAction: 2},
+                action: {indentAction: /*IndentOutdent*/2},
                 afterText: /```/,
                 beforeText: /```/,
             },
