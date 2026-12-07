@@ -448,9 +448,9 @@
         if (g_resObj["prog"] === "interpreter") {
             let exitcode = g_resObj["prog_exitcode"]
             $("#prog_out").text(g_resObj["out"]["console.txt"])
-            $("#prog_status").text(`Program terminated with exit code ${exitcode}`)
+            $("#prog_status")
+                .text(`Program terminated with exit code ${exitcode}`)
                 .css("border-top-color", exitcode === 0? "green" : "red")
-                .show()
         }
         else if (g_resObj["prog"] === "parser") {
             $("#prog_status").hide()
@@ -718,9 +718,8 @@
             $("#prog_status")
                 .text("Executing program...")
                 .css("border-top-color", "grey")
-                .show()
             // in case of a long computation, we still want to see it's executing
-            // (we don't want to wait the program output)
+            // (we don't want to wait for the program output)
             $("#consolepanel").show()
         }
         // 20ms is the min delay above which you don't see an ugly blink..
@@ -743,7 +742,10 @@
                 clearTimeout(timeout_clearConsole)
                 let resJson
                 try {resJson = JSON.parse(res)}
-                catch {console.error("Failed parsing JSON from `" + res + "`")}
+                catch {
+                    console.error("Failed parsing JSON from `" + res + "`")
+                    $("#prog_status").text("Internal error").css("border-top-color", "gray")
+                }
                 if (resJson !== undefined) {
                     onSuccess(resJson)
                 }
